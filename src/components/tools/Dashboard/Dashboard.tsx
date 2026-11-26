@@ -4,6 +4,7 @@ import CurrentWeatherCard from '../../cards/CurrentWeatherCard'
 import { TasksCard } from '../../cards/TasksCard'
 import { TrackerCard } from '../../cards/TrackerCard'
 import { LinksCard } from '../../cards/LinksCard'
+import { QuotesCard } from '../../cards/QuotesCard'
 import { type Tool } from '../../common/Sidebar'
 import styles from './Dashboard.module.css'
 
@@ -18,8 +19,9 @@ function Dashboard({ onNavigate }: DashboardProps) {
         <TasksCard onNavigate={onNavigate} />
         <TrackerCard onNavigate={onNavigate} />
       </div>
-      <div className={`${styles.dashboardColumn} ${styles.columnRight}`}>
+      <div className={styles.dashboardColumn}>
         <VerseOfTheDayCard />
+        <QuotesCard onNavigate={onNavigate} />
         <CurrentWeatherCard />
         <LinksCard onNavigate={onNavigate} />
       </div>

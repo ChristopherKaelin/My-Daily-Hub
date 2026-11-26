@@ -7,6 +7,7 @@ import { formatHabitSummary, formatHabitOptionLabel } from '../../../utils/habit
 import { IconCombobox } from '../../common/IconCombobox'
 import { ICON_REGISTRY } from '../../../data/iconRegistry'
 import ConfirmModal from '../../common/ConfirmModal'
+import { ChartBarIcon } from '@phosphor-icons/react'
 import { EditButton } from '../../common/EditButton'
 import { AddButton } from '../../common/AddButton'
 import { RefreshButton } from '../../common/RefreshButton'
@@ -443,11 +444,15 @@ export function Goals() {
                             </span>
                           </div>
                           <div className={styles.goalActions}>
-                            {editableGoalIds.has(goal.id) && (
+                            {editableGoalIds.has(goal.id) ? (
                               <>
                                 <EditButton onClick={() => handleEdit(goal)} label={`Edit ${habit.name} ${goal.period} goal`} />
                                 <DeleteButton onClick={() => setConfirmDeleteGoal(goal)} label={`Delete ${habit.name} ${goal.period} goal`} />
                               </>
+                            ) : (
+                              <span title="Has logged data — cannot edit or delete" className={styles.inUseIcon}>
+                                <ChartBarIcon size={24} />
+                              </span>
                             )}
                             {active && (
                               <EndButton onClick={() => setConfirmEndGoal(goal)} label={`End ${habit.name} ${goal.period} goal`} />

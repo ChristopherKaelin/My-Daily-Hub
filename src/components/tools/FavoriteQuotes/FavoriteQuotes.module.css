@@ -1,0 +1,262 @@
+.quotesPage {
+  padding: var(--spacing-lg);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Header */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-base);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pageHeader h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Error / State */
+.errorMsg {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: var(--spacing-base);
+  font-size: var(--font-size-sm);
+}
+
+.stateMsg {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-secondary);
+}
+
+.limitNote {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-top: var(--spacing-base);
+}
+
+/* Add / Edit Form */
+.quoteForm {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.formTitle {
+  margin: 0 0 var(--spacing-base) 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.formError {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: var(--spacing-base);
+  font-size: var(--font-size-sm);
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: var(--spacing-base);
+}
+
+.formField label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.formField input,
+.formField textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formField textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.formField input:focus,
+.formField textarea:focus {
+  border-color: var(--color-link);
+}
+
+.charCount {
+  align-self: flex-end;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.formActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Featured random quote */
+.featured {
+  background: var(--color-accent);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.featuredHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.featuredLabel {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.featuredText {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.featuredAuthor {
+  margin: var(--spacing-sm) 0 0 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Quote List */
+.quoteList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quoteItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.quoteBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.quoteText {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.quoteAuthor {
+  margin: 0.25rem 0 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-link);
+}
+
+.quoteActions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Mobile */
+@media (max-width: 675px) {
+  .quotesPage {
+    padding: var(--spacing-base);
+  }
+
+  .pageHeader h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .featured {
+    padding: var(--spacing-base);
+  }
+
+  .quoteItem {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .quoteActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* The shuffle button crowds the label on phones, so it is hidden at 412px and below */
+@media (max-width: 412px) {
+  .shuffleButton {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .quoteItem {
+    padding: 0.6rem 0.75rem;
+  }
+}

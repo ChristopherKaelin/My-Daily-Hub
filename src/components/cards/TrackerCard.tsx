@@ -137,7 +137,7 @@ export function TrackerCard({ onNavigate }: TrackerCardProps) {
           const progressLabel = goalProgressLabel(goal, habit, periodEntries)
           return (
             <li key={goal.id}>
-              <div className={styles.trackerGoalRow}>
+              <div className={`${styles.trackerGoalRow} ${pct >= 100 ? styles.trackerGoalRowDone : ''}`}>
                 <div className={styles.trackerGoalInfo}>
                   {IconComp && (
                     <IconComp size={16} weight="duotone" className={styles.trackerGoalIcon} />

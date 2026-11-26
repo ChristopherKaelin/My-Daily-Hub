@@ -393,9 +393,11 @@
 /* BIBLE VERSE                                  */
 /* ============================================ */
 
+/* Only used by the dashboard card. No max-width or auto margins: inside the
+   flex column they shrink the card to its content, so its width varied with the verse. */
 .bible-verse {
-  max-width: 700px;
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .bible-verse-header {
@@ -433,6 +435,20 @@
   line-height: 1.7;
   margin: 0;
   text-align: center;
+}
+
+/* Match the module-based dashboard cards, which tighten their padding on mobile */
+@media (max-width: 675px) {
+  .bible-verse {
+    padding: var(--spacing-base);
+  }
+
+  /* Category drops below the title instead of colliding with it */
+  .bible-verse-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
 }
 
 /* ============================================ */

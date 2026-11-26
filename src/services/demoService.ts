@@ -246,7 +246,28 @@ export function initializeDemoData(): void {
     },
   ]
   localStorage.setItem(DEMO_STORAGE_KEYS.FAVORITE_LINKS, JSON.stringify(sampleLinks))
-  localStorage.setItem(DEMO_STORAGE_KEYS.FAVORITE_QUOTES, JSON.stringify([]))
+
+  // Sample favorite quotes (newest first, so stagger createdAt)
+  const sampleQuoteSeeds = [
+    { quoteText: 'The only thing we have to fear is fear itself.', author: 'Franklin D. Roosevelt' },
+    { quoteText: 'Well done is better than well said.', author: 'Benjamin Franklin' },
+    { quoteText: 'The unexamined life is not worth living.', author: 'Socrates' },
+    { quoteText: 'A journey of a thousand miles begins with a single step.', author: 'Lao Tzu' },
+    { quoteText: 'Lost time is never found again.', author: 'Benjamin Franklin' },
+  ]
+  const now = Date.now()
+  const sampleQuotes = sampleQuoteSeeds.map((seed, index) => {
+    const timestamp = new Date(now - index * 60_000).toISOString()
+    return {
+      id: crypto.randomUUID(),
+      userId: 'demo',
+      quoteText: seed.quoteText,
+      author: seed.author,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }
+  })
+  localStorage.setItem(DEMO_STORAGE_KEYS.FAVORITE_QUOTES, JSON.stringify(sampleQuotes))
   localStorage.setItem(DEMO_STORAGE_KEYS.KEY_DATES, JSON.stringify([]))
   localStorage.setItem(DEMO_STORAGE_KEYS.JOURNAL_ENTRIES, JSON.stringify([]))
 }

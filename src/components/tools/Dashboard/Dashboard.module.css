@@ -12,13 +12,9 @@
   min-width: 0;
 }
 
-/* Mobile: single column, verse/weather first as before */
+/* Mobile: single column, tasks and goals first, then the right column in its desktop order */
 @media (max-width: 675px) {
   .dashboard {
     grid-template-columns: 1fr;
-  }
-
-  .columnRight {
-    order: -1;
   }
 }

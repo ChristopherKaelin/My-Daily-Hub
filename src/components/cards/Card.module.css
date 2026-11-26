@@ -181,9 +181,44 @@
   .taskRow {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.15rem;
   }
 
   .taskDueDate {
     white-space: normal;
+  }
+}
+
+/* Today's Goals, single-column view: compact rows */
+@media (max-width: 675px) {
+  .trackerGoalRow {
+    padding: 0.45rem 0;
+    gap: 0.3rem;
+  }
+
+  /* Name on the left, progress label on the right, on one line */
+  .trackerGoalText {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .trackerGoalName {
+    min-width: 0;
+  }
+
+  .trackerProgressLabel {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .trackerBarTrack {
+    height: 4px;
+  }
+
+  /* Finished goals show the check badge and "Done" instead of a full bar */
+  .trackerGoalRowDone .trackerBarWrap {
+    display: none;
   }
 }

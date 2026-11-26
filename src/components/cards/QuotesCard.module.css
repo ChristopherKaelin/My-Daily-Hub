@@ -1,0 +1,43 @@
+/* Layout mirrors the Verse of the Day card, recolored for Zone 3 */
+.quoteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: var(--spacing-base);
+}
+
+.quoteLabel {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+.quoteLabel:hover {
+  color: var(--color-link);
+}
+
+.quoteText {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.quoteAuthor {
+  margin: var(--spacing-sm) 0 0 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-link);
+}
