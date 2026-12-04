@@ -50,7 +50,7 @@ function goalProgressLabel(goal: Goal, habit: Habit, periodEntries: ProgressEntr
   const totalCount = periodEntries.reduce((sum, e) => sum + e.count, 0)
   if (goal.period === 'day') {
     return habit.trackingMode === 'cumulative' && habit.incrementAmount && habit.unit
-      ? `${fmtAmount(totalCount * habit.incrementAmount)} ${habit.unit} today`
+      ? `${fmtAmount(totalCount * habit.incrementAmount)} / ${goal.targetValue} ${habit.unit} today`
       : 'Daily goal'
   }
   const periodWord = goal.period === 'week' ? 'this week' : 'this month'
@@ -86,6 +86,7 @@ function sortItems(items: TrackerItem[]): TrackerItem[] {
 export function Tracker() {
   const today = todayISO()
   const [selectedDate, setSelectedDate] = useState(today)
+  const [summaryMonth, setSummaryMonth] = useState(today.slice(0, 7))
   const [view, setView] = useState<'log' | 'summary'>('log')
   const [items, setItems] = useState<TrackerItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -100,7 +101,7 @@ export function Tracker() {
 
   useEffect(() => {
     if (view === 'summary') loadSummaryData()
-  }, [view, selectedDate])
+  }, [view, summaryMonth])
 
   async function loadData() {
     try {
@@ -137,13 +138,16 @@ export function Tracker() {
     setSummaryLoading(true)
     try {
       const [habits, allGoals] = await Promise.all([getHabits(), getAllGoals()])
-      const activeGoals = getActiveGoals(allGoals, selectedDate)
+      const from = `${summaryMonth}-01`
+      const to = getLastDayOfPeriod(from, 'month')
+      // Any goal that overlaps the month, not just goals active on one date
+      const monthGoals = allGoals.filter(
+        (g) => g.startDate <= to && (!g.endDate || g.endDate >= from),
+      )
       const habitMap = new Map(habits.map((h) => [h.id, h]))
-      const from = `${selectedDate.slice(0, 7)}-01`
-      const to = getLastDayOfPeriod(selectedDate, 'month')
 
       const rows = await Promise.all(
-        activeGoals.map(async (goal) => {
+        monthGoals.map(async (goal) => {
           const habit = habitMap.get(goal.habitId)
           if (!habit) return null
           const entries = await getProgressInRange(goal.id, from, to)
@@ -184,9 +188,17 @@ export function Tracker() {
     if (next <= today) setSelectedDate(next)
   }
 
-  const isToday = selectedDate === today
+  function shiftMonth(delta: number) {
+    const [y, m] = summaryMonth.split('-').map(Number)
+    const d = new Date(y, m - 1 + delta, 1)
+    const next = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    if (next <= today.slice(0, 7)) setSummaryMonth(next)
+  }
 
-  const [summYear, summMonth] = selectedDate.split('-').map(Number)
+  const isToday = selectedDate === today
+  const isCurrentMonth = summaryMonth === today.slice(0, 7)
+
+  const [summYear, summMonth] = summaryMonth.split('-').map(Number)
   const summDays = daysInMonth(summYear, summMonth)
   const summMonthName = new Date(summYear, summMonth - 1, 1).toLocaleString(undefined, {
     month: 'long',
@@ -206,7 +218,7 @@ export function Tracker() {
           </button>
           <button
             className={`${styles.toggleBtn} ${view === 'summary' ? styles.toggleActive : ''}`}
-            onClick={() => setView('summary')}
+            onClick={() => { setSummaryMonth(selectedDate.slice(0, 7)); setView('summary') }}
           >
             <PresentationChartIcon size={14} weight="bold" /> Summary
           </button>
@@ -214,20 +226,30 @@ export function Tracker() {
       </div>
 
       <div className={styles.dateNav}>
-        <button className={styles.dateBtn} onClick={() => shiftDate(-1)}><ArrowFatLineLeftIcon size={20} weight="bold" /></button>
+        <button
+          className={styles.dateBtn}
+          onClick={() => (view === 'summary' ? shiftMonth(-1) : shiftDate(-1))}
+        ><ArrowFatLineLeftIcon size={20} weight="bold" /></button>
         <span className={styles.dateLabel}>
-          {new Date(selectedDate + 'T00:00:00').toLocaleDateString(undefined, {
-            weekday: 'short',
-            month: 'short',
-            day: 'numeric',
-          })}
+          {view === 'summary'
+            ? summMonthName
+            : new Date(selectedDate + 'T00:00:00').toLocaleDateString(undefined, {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+              })}
         </span>
         <button
           className={styles.dateBtn}
-          onClick={() => shiftDate(1)}
-          disabled={isToday}
+          onClick={() => (view === 'summary' ? shiftMonth(1) : shiftDate(1))}
+          disabled={view === 'summary' ? isCurrentMonth : isToday}
         ><ArrowFatLineRightIcon size={20} weight="bold" /></button>
-        {!isToday && (
+        {view === 'summary' && !isCurrentMonth && (
+          <button className={styles.todayBtn} onClick={() => setSummaryMonth(today.slice(0, 7))}>
+            This month
+          </button>
+        )}
+        {view === 'log' && !isToday && (
           <button className={styles.todayBtn} onClick={() => setSelectedDate(today)}>
             Today
           </button>
@@ -236,12 +258,12 @@ export function Tracker() {
 
       {loading && <p className={styles.stateMsg}>Loading...</p>}
       {error && <p className={`${styles.stateMsg} ${styles.stateMsgError}`}>{error}</p>}
-      {!loading && !error && items.length === 0 && (
+      {!loading && !error && view === 'log' && items.length === 0 && (
         <p className={styles.stateMsg}>No active goals for this date.</p>
       )}
 
       {!loading && !error && view === 'log' && items.map(({ goal, habit, todayEntry, periodEntries }) => {
-        const pct = computeProgressPercent(periodEntries, goal, selectedDate, habit.incrementAmount ?? undefined)
+        const pct = computeProgressPercent(periodEntries, goal, selectedDate, habit.incrementAmount ?? undefined, habit.trackingMode)
         const IconComp = ICON_REGISTRY[goal.iconKey]
         const busy = actionLoading === goal.id
 
@@ -268,7 +290,7 @@ export function Tracker() {
               </div>
 
               <div className={styles.logControls}>
-                {goal.period === 'day' ? (
+                {(goal.period === 'day' && habit.trackingMode !== 'cumulative') || habit.trackingMode === 'boolean' ? (
                   todayEntry && todayEntry.count > 0 ? (
                     <button
                       className={`${styles.btnMark} ${styles.btnDone}`}
@@ -323,9 +345,10 @@ export function Tracker() {
 
       {!loading && !error && view === 'summary' && (
         <div className={styles.summaryGrid}>
-          <p className={styles.summaryGridMonthLabel}>{summMonthName}</p>
           {summaryLoading ? (
             <p className={styles.stateMsg}>Loading...</p>
+          ) : summaryRows.length === 0 ? (
+            <p className={styles.stateMsg}>No goals for this month.</p>
           ) : (
             <div
               className={styles.habitGrid}

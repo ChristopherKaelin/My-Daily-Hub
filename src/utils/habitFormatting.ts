@@ -66,7 +66,8 @@ export function getLastDayOfPeriod(date: string, period: 'day' | 'week' | 'month
 
 /**
  * Progress toward a goal's target as a 0–100 percentage.
- * Day period: binary (100 if any entry today, 0 if not).
+ * Day period: binary (100 if any entry today, 0 if not), except cumulative
+ * habits, which use amount logged today / targetValue like week/month goals.
  * Week/month: sum(counts) / targetValue, capped at 100.
  * Pass entries already filtered to the goal's active period.
  */
@@ -75,8 +76,9 @@ export function computeProgressPercent(
   goal: Goal,
   forDate: string,
   incrementAmount?: number,
+  trackingMode?: 'boolean' | 'frequency' | 'cumulative',
 ): number {
-  if (goal.period === 'day') {
+  if (goal.period === 'day' && trackingMode !== 'cumulative') {
     return periodEntries.some((e) => e.entryDate === forDate && e.count > 0) ? 100 : 0
   }
   const totalCount = periodEntries.reduce((sum, e) => sum + e.count, 0)

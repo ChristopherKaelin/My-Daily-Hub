@@ -31,7 +31,7 @@ function goalProgressLabel(goal: Goal, habit: Habit, periodEntries: ProgressEntr
   const totalCount = periodEntries.reduce((sum, e) => sum + e.count, 0)
   if (goal.period === 'day') {
     if (habit.trackingMode === 'cumulative' && habit.incrementAmount && habit.unit) {
-      return `${fmtAmount(totalCount * habit.incrementAmount)} ${habit.unit}`
+      return `${fmtAmount(totalCount * habit.incrementAmount)} / ${goal.targetValue} ${habit.unit}`
     }
     return totalCount > 0 ? 'Done' : 'Not done'
   }
@@ -85,7 +85,7 @@ export function TrackerCard({ onNavigate }: TrackerCardProps) {
           const from = getFirstDayOfPeriod(today, goal.period)
           const to = getLastDayOfPeriod(today, goal.period)
           const periodEntries = await getProgressInRange(goal.id, from, to)
-          const pct = computeProgressPercent(periodEntries, goal, today, habit.incrementAmount ?? undefined)
+          const pct = computeProgressPercent(periodEntries, goal, today, habit.incrementAmount ?? undefined, habit.trackingMode)
           return { goal, habit, periodEntries, pct }
         }),
       )
