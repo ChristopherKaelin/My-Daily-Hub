@@ -1,4 +1,5 @@
 import { type Habit, type Goal, type ProgressEntry } from '../types'
+import { toDateString } from './dateFormatter'
 
 /**
  * "0.5 miles" / "15 minutes" — the raw increment/unit pairing for a
@@ -47,21 +48,21 @@ export function getFirstDayOfPeriod(date: string, period: 'day' | 'week' | 'mont
   const daysFromMonday = (d.getDay() + 6) % 7
   const monday = new Date(d)
   monday.setDate(d.getDate() - daysFromMonday)
-  return monday.toISOString().slice(0, 10)
+  return toDateString(monday)
 }
 
 export function getLastDayOfPeriod(date: string, period: 'day' | 'week' | 'month'): string {
   if (period === 'day') return date
   if (period === 'month') {
     const d = new Date(date + 'T00:00:00')
-    return new Date(d.getFullYear(), d.getMonth() + 1, 0).toISOString().slice(0, 10)
+    return toDateString(new Date(d.getFullYear(), d.getMonth() + 1, 0))
   }
   // week: Sunday
   const d = new Date(date + 'T00:00:00')
   const daysFromMonday = (d.getDay() + 6) % 7
   const sunday = new Date(d)
   sunday.setDate(d.getDate() + (6 - daysFromMonday))
-  return sunday.toISOString().slice(0, 10)
+  return toDateString(sunday)
 }
 
 /**

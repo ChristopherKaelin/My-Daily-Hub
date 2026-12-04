@@ -11,6 +11,7 @@ import {
   computeProgressPercent,
 } from '../../utils/habitFormatting'
 import styles from './Card.module.css'
+import { getTodayString } from '../../utils/dateFormatter'
 
 interface TrackerCardProps {
   onNavigate?: (tool: Tool) => void
@@ -61,7 +62,7 @@ function barColor(pct: number): string {
 }
 
 export function TrackerCard({ onNavigate }: TrackerCardProps) {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = getTodayString()
   const [items, setItems] = useState<CardItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)

@@ -1,4 +1,5 @@
 import { bibleVerses } from '../data/bibleVerses'
+import { getTodayString } from '../utils/dateFormatter'
 
 const API_KEY = import.meta.env.VITE_BIBLE_API_KEY
 const BIBLE_ID = 'de4e12af7f28f599-01' // KJV
@@ -10,7 +11,7 @@ export interface BibleVerse {
 }
 
 function getTodayKey(): string {
-  return new Date().toISOString().slice(0, 10) // YYYY-MM-DD
+  return getTodayString()
 }
 
 function getDayOfYear(): number {

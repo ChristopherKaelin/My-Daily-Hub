@@ -1,6 +1,7 @@
 import { supabase } from '../lib/supabaseClient'
 import { isAuthenticated } from './authService'
 import { type ProgressEntry, DEMO_STORAGE_KEYS } from '../types'
+import { getTodayString } from '../utils/dateFormatter'
 
 // --- Demo Mode ---
 
@@ -169,7 +170,7 @@ export async function getProgressForDate(goalId: string, entryDate: string): Pro
  * this is "mark as done" — count goes straight to 1.
  */
 export async function incrementProgress(goalId: string, entryDate?: string): Promise<ProgressEntry | null> {
-  const date = entryDate ?? new Date().toISOString().slice(0, 10)
+  const date = entryDate ?? getTodayString()
 
   if (await isAuthenticated()) {
     return await incrementAuthProgress(goalId, date)
@@ -202,7 +203,7 @@ export async function incrementProgress(goalId: string, entryDate?: string): Pro
  * Returns null whether the entry was deleted or never existed.
  */
 export async function decrementProgress(goalId: string, entryDate?: string): Promise<ProgressEntry | null> {
-  const date = entryDate ?? new Date().toISOString().slice(0, 10)
+  const date = entryDate ?? getTodayString()
 
   if (await isAuthenticated()) {
     return await decrementAuthProgress(goalId, date)

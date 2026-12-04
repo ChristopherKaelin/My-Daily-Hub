@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabaseClient'
 import { DEMO_STORAGE_KEYS } from '../types'
+import { toDateString } from '../utils/dateFormatter'
 
 export async function isDemoMode(): Promise<boolean> {
   const { data: { session } } = await supabase.auth.getSession()
@@ -41,7 +42,7 @@ export function initializeDemoData(): void {
       userId: 'demo',
       title: 'Review project proposal',
       description: 'Review the Q4 project proposal and provide feedback',
-      dueDate: tomorrow.toISOString().split('T')[0],
+      dueDate: toDateString(tomorrow),
       priority: 'high',
       isComplete: false,
       completedAt: null,
@@ -53,7 +54,7 @@ export function initializeDemoData(): void {
       userId: 'demo',
       title: 'Follow up with client',
       description: 'Send status update email to acme corp',
-      dueDate: tomorrow.toISOString().split('T')[0],
+      dueDate: toDateString(tomorrow),
       priority: 'medium',
       isComplete: false,
       completedAt: null,
@@ -65,7 +66,7 @@ export function initializeDemoData(): void {
       userId: 'demo',
       title: 'Update documentation',
       description: 'Add API endpoint docs to wiki',
-      dueDate: nextWeek.toISOString().split('T')[0],
+      dueDate: toDateString(nextWeek),
       priority: 'low',
       isComplete: false,
       completedAt: null,
@@ -154,7 +155,7 @@ export function initializeDemoData(): void {
       iconKey: 'books',
       period: 'day',
       targetValue: 1,
-      startDate: startOfMonth.toISOString().split('T')[0],
+      startDate: toDateString(startOfMonth),
       endDate: null,
       createdAt: new Date().toISOString(),
     },
@@ -164,8 +165,8 @@ export function initializeDemoData(): void {
       iconKey: 'footprints',
       period: 'month',
       targetValue: 30,
-      startDate: startOfMonth.toISOString().split('T')[0],
-      endDate: endOfMonth.toISOString().split('T')[0],
+      startDate: toDateString(startOfMonth),
+      endDate: toDateString(endOfMonth),
       createdAt: new Date().toISOString(),
     },
     {
@@ -174,7 +175,7 @@ export function initializeDemoData(): void {
       iconKey: 'graduation-cap',
       period: 'week',
       targetValue: 3,
-      startDate: startOfWeek.toISOString().split('T')[0],
+      startDate: toDateString(startOfWeek),
       endDate: null,
       createdAt: new Date().toISOString(),
     },
@@ -184,28 +185,28 @@ export function initializeDemoData(): void {
     {
       id: crypto.randomUUID(),
       goalId: readGoalId,
-      entryDate: today.toISOString().split('T')[0],
+      entryDate: toDateString(today),
       count: 1,
       createdAt: new Date().toISOString(),
     },
     {
       id: crypto.randomUUID(),
       goalId: walkGoalId,
-      entryDate: new Date(today.getFullYear(), today.getMonth(), Math.max(1, today.getDate() - 2)).toISOString().split('T')[0],
+      entryDate: toDateString(new Date(today.getFullYear(), today.getMonth(), Math.max(1, today.getDate() - 2))),
       count: 2,
       createdAt: new Date().toISOString(),
     },
     {
       id: crypto.randomUUID(),
       goalId: walkGoalId,
-      entryDate: new Date(today.getFullYear(), today.getMonth(), Math.max(1, today.getDate() - 1)).toISOString().split('T')[0],
+      entryDate: toDateString(new Date(today.getFullYear(), today.getMonth(), Math.max(1, today.getDate() - 1))),
       count: 1,
       createdAt: new Date().toISOString(),
     },
     {
       id: crypto.randomUUID(),
       goalId: ztmGoalId,
-      entryDate: startOfWeek.toISOString().split('T')[0],
+      entryDate: toDateString(startOfWeek),
       count: 1,
       createdAt: new Date().toISOString(),
     },

@@ -15,6 +15,7 @@ import { CancelButton } from '../../common/CancelButton'
 import { EndButton } from '../../common/EndButton'
 import { DeleteButton } from '../../common/DeleteButton'
 import styles from './Goals.module.css'
+import { getTodayString, toDateString } from '../../../utils/dateFormatter'
 
 type Period = 'day' | 'week' | 'month'
 
@@ -28,7 +29,7 @@ const MAX_DATE = '9999-12-31' // stand-in for "infinity" so an open-ended range 
 function lastDayOfMonth(dateStr: string): string {
   const [year, month] = dateStr.split('-').map(Number)
   const lastDay = new Date(year, month, 0) // day 0 of next month = last day of this month
-  return lastDay.toISOString().split('T')[0]
+  return toDateString(lastDay)
 }
 
 /**
@@ -57,14 +58,14 @@ export function Goals() {
     iconKey: '',
     period: 'day' as Period,
     targetValue: '',
-    startDate: new Date().toISOString().split('T')[0],
+    startDate: getTodayString(),
     endDate: '',
   })
 
   const startDateRef = useRef<HTMLInputElement>(null)
   const endDateRef = useRef<HTMLInputElement>(null)
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = getTodayString()
 
   async function loadData() {
     const allHabits = await getHabits()

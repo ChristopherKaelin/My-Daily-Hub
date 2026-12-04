@@ -11,6 +11,7 @@ import {
   computeProgressPercent,
 } from '../../../utils/habitFormatting'
 import styles from './Tracker.module.css'
+import { getTodayString, toDateString } from '../../../utils/dateFormatter'
 
 interface TrackerItem {
   goal: Goal
@@ -26,7 +27,7 @@ interface SummaryRow {
 }
 
 function todayISO(): string {
-  return new Date().toISOString().slice(0, 10)
+  return getTodayString()
 }
 
 function barColor(pct: number): string {
@@ -184,7 +185,7 @@ export function Tracker() {
   function shiftDate(days: number) {
     const d = new Date(selectedDate + 'T00:00:00')
     d.setDate(d.getDate() + days)
-    const next = d.toISOString().slice(0, 10)
+    const next = toDateString(d)
     if (next <= today) setSelectedDate(next)
   }
 

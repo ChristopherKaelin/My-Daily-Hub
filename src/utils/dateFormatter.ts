@@ -8,14 +8,22 @@ export function formatUserDate(dateString: string): string {
 }
 
 /**
+ * Format a Date as a local YYYY-MM-DD string. Use this for calendar dates;
+ * toISOString() gives the UTC date, which differs from the local one for
+ * part of every day.
+ */
+export function toDateString(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+/**
  * Today's date as a local YYYY-MM-DD string (no timezone conversion)
  */
 export function getTodayString(): string {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
+  return toDateString(new Date())
 }
 
 /**

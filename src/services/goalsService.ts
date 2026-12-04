@@ -1,6 +1,7 @@
 import { supabase } from '../lib/supabaseClient';
 import { isAuthenticated } from './authService';
 import { type Goal, DEMO_STORAGE_KEYS } from '../types';
+import { getTodayString } from '../utils/dateFormatter';
 
 // --- Demo Mode ---
 
@@ -165,7 +166,7 @@ export async function updateGoal(goalId: string, updates: Partial<Goal>): Promis
  * by their own start/end dates instead.
  */
 export async function endGoal(goalId: string, endDate?: string): Promise<Goal | null> {
-  const resolvedEndDate = endDate ?? new Date().toISOString().slice(0, 10);
+  const resolvedEndDate = endDate ?? getTodayString();
   return await updateGoal(goalId, { endDate: resolvedEndDate });
 }
 
@@ -206,6 +207,6 @@ export async function deleteGoal(goalId: string): Promise<{ ok: boolean; blocked
  * after it.
  */
 export function getActiveGoals(goals: Goal[], onDate?: string): Goal[] {
-  const date = onDate ?? new Date().toISOString().slice(0, 10);
+  const date = onDate ?? getTodayString();
   return goals.filter((g) => g.startDate <= date && (!g.endDate || g.endDate >= date));
 }
