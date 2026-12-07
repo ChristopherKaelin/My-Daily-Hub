@@ -273,7 +273,8 @@ export function Goals() {
     }
   }
 
-  const activeHabits = getActiveHabits(habits)
+  // Event habits record occurrences and never take a goal
+  const activeHabits = getActiveHabits(habits).filter((h) => h.trackingMode !== 'event')
   const selectedHabit = activeHabits.find((h) => h.id === formData.habitId) ?? null
 
   return (
@@ -292,7 +293,7 @@ export function Goals() {
 
       {activeHabits.length === 0 && !loading && (
         <div className={styles.emptyState}>
-          <p>No active habits yet. Create a habit first before attaching a goal to it.</p>
+          <p>No habits that can take a goal yet. Create a boolean, frequency, or cumulative habit first.</p>
         </div>
       )}
 

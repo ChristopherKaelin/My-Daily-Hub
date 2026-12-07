@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { getHabits, createHabit, updateHabit, archiveHabit, unarchiveHabit, deleteHabit } from '../../../services/habitsService'
 import { getGoalsForHabit } from '../../../services/goalsService'
+import { hasEventOccurrences } from '../../../services/eventsService'
 import { type Habit } from '../../../types'
 import { formatIncrementDetail } from '../../../utils/habitFormatting'
 import ConfirmModal from '../../common/ConfirmModal'
@@ -13,11 +14,11 @@ import { DeleteButton } from '../../common/DeleteButton'
 import { ArchiveButton } from '../../common/ArchiveButton'
 import styles from './Habits.module.css'
 
-type TrackingMode = 'boolean' | 'frequency' | 'cumulative'
+type TrackingMode = Habit['trackingMode']
 
 export function Habits() {
   const [habits, setHabits] = useState<Habit[]>([])
-  const [habitsWithGoals, setHabitsWithGoals] = useState<Set<string>>(new Set())
+  const [habitsWithHistory, setHabitsWithHistory] = useState<Set<string>>(new Set())
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -44,8 +45,8 @@ export function Habits() {
         const data = await getHabits()
         if (isMounted) {
           setHabits(data)
-          const withGoals = await findHabitsWithGoals(data)
-          if (isMounted) setHabitsWithGoals(withGoals)
+          const withHistory = await findHabitsWithHistory(data)
+          if (isMounted) setHabitsWithHistory(withHistory)
         }
       } catch (err) {
         if (isMounted) {
@@ -72,7 +73,7 @@ export function Habits() {
       setError(null)
       const data = await getHabits()
       setHabits(data)
-      setHabitsWithGoals(await findHabitsWithGoals(data))
+      setHabitsWithHistory(await findHabitsWithHistory(data))
     } catch (err) {
       setError('Failed to refresh habits')
       console.error(err)
@@ -230,7 +231,7 @@ export function Habits() {
                 <HabitItem
                   key={habit.id}
                   habit={habit}
-                  hasGoals={habitsWithGoals.has(habit.id)}
+                  hasHistory={habitsWithHistory.has(habit.id)}
                   onEdit={handleEdit}
                   onToggleArchive={handleToggleArchive}
                   onDelete={setConfirmDeleteHabit}
@@ -247,7 +248,7 @@ export function Habits() {
                   <HabitItem
                     key={habit.id}
                     habit={habit}
-                    hasGoals={habitsWithGoals.has(habit.id)}
+                    hasHistory={habitsWithHistory.has(habit.id)}
                     onEdit={handleEdit}
                     onToggleArchive={handleToggleArchive}
                     onDelete={setConfirmDeleteHabit}
@@ -276,9 +277,15 @@ export function Habits() {
   )
 }
 
-async function findHabitsWithGoals(habits: Habit[]): Promise<Set<string>> {
+// History means goals, or logged occurrences for event habits
+async function findHabitsWithHistory(habits: Habit[]): Promise<Set<string>> {
   const results = await Promise.all(
-    habits.map(async (h) => [h.id, (await getGoalsForHabit(h.id)).length > 0] as const)
+    habits.map(async (h) => {
+      const hasHistory = h.trackingMode === 'event'
+        ? await hasEventOccurrences(h.id)
+        : (await getGoalsForHabit(h.id)).length > 0
+      return [h.id, hasHistory] as const
+    })
   )
   return new Set(results.filter(([, hasAny]) => hasAny).map(([id]) => id))
 }
@@ -336,6 +343,7 @@ function HabitForm({
           <option value="boolean">Boolean (did / didn't do it)</option>
           <option value="frequency">Frequency (count of occurrences)</option>
           <option value="cumulative">Cumulative (adds up to a total)</option>
+          <option value="event">Event (record when it happens, no goal)</option>
         </select>
       </div>
 
@@ -381,13 +389,13 @@ function HabitForm({
 
 function HabitItem({
   habit,
-  hasGoals,
+  hasHistory,
   onEdit,
   onToggleArchive,
   onDelete,
 }: {
   habit: Habit
-  hasGoals: boolean
+  hasHistory: boolean
   onEdit: (habit: Habit) => void
   onToggleArchive: (habit: Habit) => void
   onDelete: (habit: Habit) => void
@@ -406,16 +414,16 @@ function HabitItem({
 
       <div className={styles.habitActions}>
         <span className={styles.trackingModeBadge}>{habit.trackingMode}</span>
-        {!isArchived && !hasGoals && (
+        {!isArchived && !hasHistory && (
           <EditButton onClick={() => onEdit(habit)} label={`Edit ${habit.name}`} />
         )}
-        {hasGoals && (
-          <span className={styles.editLockedHint} title="This habit has goal history, so it can't be edited">
+        {hasHistory && (
+          <span className={styles.editLockedHint} title="This habit has history, so it can't be edited">
             <LockKeyIcon size={16} weight="bold" />
           </span>
         )}
 
-        {hasGoals ? (
+        {hasHistory ? (
           <ArchiveButton
             isArchived={isArchived}
             onClick={() => onToggleArchive(habit)}

@@ -29,7 +29,7 @@ export interface Habit {
   id: string
   userId: string
   name: string
-  trackingMode: 'boolean' | 'frequency' | 'cumulative'
+  trackingMode: 'boolean' | 'frequency' | 'cumulative' | 'event'
   unit: string | null
   incrementAmount: number | null
   archivedAt: string | null
@@ -56,6 +56,17 @@ export interface ProgressEntry {
   count: number
   createdAt: string
 }
+
+// Event Occurrences (event habits have no goal; each row is one occurrence)
+export interface EventOccurrence {
+  id: string
+  habitId: string
+  eventDate: string
+  note: string | null
+  createdAt: string
+}
+
+export const EVENT_NOTE_MAX_LENGTH = 100
 
 // Favorite Links
 export interface FavoriteLink {
@@ -87,6 +98,7 @@ export const DEMO_STORAGE_KEYS = {
   HABITS: 'mdh_demo_habits',
   GOALS: 'mdh_demo_goals',
   PROGRESS_ENTRIES: 'mdh_demo_progress_entries',
+  EVENT_OCCURRENCES: 'mdh_demo_event_occurrences',
   JOURNAL_ENTRIES: 'mdh_demo_journal_entries',
   TASKS: 'mdh_demo_tasks',
 } as const

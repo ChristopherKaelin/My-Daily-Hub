@@ -208,9 +208,9 @@ export async function unarchiveHabit(habitId: string): Promise<Habit | null> {
 }
 
 /**
- * Permanently removes a habit. Only safe to call for a habit with no goal
- * history — a habit with goals can't be deleted (goals.habit_id has no
- * ON DELETE CASCADE), so the UI should offer archive instead in that case.
+ * Permanently removes a habit. Only safe to call for a habit with no history:
+ * neither goals.habit_id nor event_occurrences.habit_id has ON DELETE CASCADE,
+ * so the UI should offer archive instead in that case.
  */
 export async function deleteHabit(habitId: string): Promise<boolean> {
   if (await isAuthenticated()) {

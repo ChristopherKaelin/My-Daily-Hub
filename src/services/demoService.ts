@@ -105,6 +105,7 @@ export function initializeDemoData(): void {
   const readHabitId = crypto.randomUUID()
   const walkHabitId = crypto.randomUUID()
   const ztmHabitId = crypto.randomUUID()
+  const migraineHabitId = crypto.randomUUID()
 
   const sampleHabits = [
     {
@@ -132,6 +133,16 @@ export function initializeDemoData(): void {
       userId: 'demo',
       name: 'Study ZTM course',
       trackingMode: 'frequency',
+      unit: null,
+      incrementAmount: null,
+      archivedAt: null,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: migraineHabitId,
+      userId: 'demo',
+      name: 'Migraine',
+      trackingMode: 'event',
       unit: null,
       incrementAmount: null,
       archivedAt: null,
@@ -215,6 +226,26 @@ export function initializeDemoData(): void {
   localStorage.setItem(DEMO_STORAGE_KEYS.HABITS, JSON.stringify(sampleHabits))
   localStorage.setItem(DEMO_STORAGE_KEYS.GOALS, JSON.stringify(sampleGoals))
   localStorage.setItem(DEMO_STORAGE_KEYS.PROGRESS_ENTRIES, JSON.stringify(sampleProgressEntries))
+
+  // Sample event occurrences, including a day with two entries
+  const eventDaysAgo = (days: number) =>
+    toDateString(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days))
+  const sampleEventSeeds = [
+    { daysAgo: 12, note: 'After a long day at the screen' },
+    { daysAgo: 9, note: 'Woke up with it' },
+    { daysAgo: 9, note: 'Came back in the evening' },
+    { daysAgo: 5, note: null },
+    { daysAgo: 0, note: 'Skipped lunch' },
+  ]
+  const sampleEvents = sampleEventSeeds.map((seed, index) => ({
+    id: crypto.randomUUID(),
+    habitId: migraineHabitId,
+    eventDate: eventDaysAgo(seed.daysAgo),
+    note: seed.note,
+    // Spaced apart so entries on the same day keep their order
+    createdAt: new Date(Date.now() + index * 1000).toISOString(),
+  }))
+  localStorage.setItem(DEMO_STORAGE_KEYS.EVENT_OCCURRENCES, JSON.stringify(sampleEvents))
 
   // Sample favorite links
   const sampleLinks = [

@@ -318,6 +318,78 @@
   text-align: right;
 }
 
+/* Events (Log view) */
+.eventsHeading {
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  font-size: var(--font-size-lg);
+  color: var(--track-primary);
+}
+
+.eventForm {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  margin-top: var(--spacing-sm);
+}
+
+.eventInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-size: var(--font-size-base);
+  border: 1px solid #d0e8f0;
+  border-radius: var(--radius-sm);
+}
+
+.eventForm .btnMark {
+  justify-content: center;
+  width: auto;
+  min-width: 5.5rem;
+}
+
+.eventList {
+  list-style: none;
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+}
+
+.eventEntry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) 0;
+  border-top: 1px solid #d0e8f0;
+}
+
+.eventEntry .eventForm {
+  margin-top: 0;
+}
+
+.eventNote {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+}
+
+.eventNumber {
+  margin-right: var(--spacing-sm);
+  font-weight: 600;
+  color: var(--track-primary);
+}
+
+.eventNoNote {
+  color: var(--color-text-secondary);
+}
+
+.eventActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-xs);
+}
+
 /* Summary Card */
 .summaryCard {
   background: #fff;
@@ -381,7 +453,7 @@
   background: #fff;
   border: 1px solid #d0e8f0;
   border-radius: var(--radius-lg);
-  padding: var(--spacing-base) var(--spacing-lg);
+  padding: var(--spacing-base) var(--spacing-lg) var(--spacing-base) 0;
   box-shadow: var(--shadow-sm);
   overflow-x: auto;
 }
@@ -403,18 +475,21 @@
   font-size: 0.65rem;
   font-weight: 600;
   text-align: right;
-  padding: 0 8px 0 6px;
-  margin-right: 8px;
+  padding: 0 6px 0 var(--spacing-sm);
+  margin-right: 4px;
   height: 26px;
-  min-width: 22px;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--track-primary);
-  background: none;
+  background: #fff;
   border: none;
+  position: sticky;
+  left: 0;
+  z-index: 1;
   transition: background 0.1s;
 }
 
@@ -424,8 +499,7 @@
 
 .gridDayHeader:disabled {
   cursor: default;
-  opacity: 0.3;
-  color: var(--color-text-secondary);
+  color: #c3cdd2;
 }
 
 .gridDayHeaderToday {
@@ -460,6 +534,47 @@
 
 .gridCellLogged {
   background: var(--track-primary);
+}
+
+.gridCellEvent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E0A83A;
+  color: #2b2b2b;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.gridTotalLabel,
+.gridTotal {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--track-primary);
+  padding-top: var(--spacing-xs);
+}
+
+.gridTotalLabel {
+  text-align: right;
+  padding-left: var(--spacing-sm);
+  padding-right: 6px;
+  margin-right: 4px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.gridCorner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.gridTotal {
+  width: 32px;
+  text-align: center;
 }
 
 .gridCellToday {
@@ -503,6 +618,18 @@
 
   .countControls {
     justify-content: center;
+    width: 100%;
+  }
+
+  .eventForm {
+    flex-wrap: wrap;
+  }
+
+  .eventInput {
+    flex: 1 1 100%;
+  }
+
+  .eventForm .btnMark {
     width: 100%;
   }
 }

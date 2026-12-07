@@ -3,6 +3,7 @@ import { ArrowFatLineLeftIcon, ArrowFatLineRightIcon, PlusCircleIcon, MinusCircl
 import { getHabits } from '../../../services/habitsService'
 import { getAllGoals, getActiveGoals } from '../../../services/goalsService'
 import { getProgressForDate, getProgressInRange, incrementProgress, decrementProgress } from '../../../services/progressService'
+import { getEventsInRange } from '../../../services/eventsService'
 import { type Habit, type Goal, type ProgressEntry } from '../../../types'
 import { ICON_REGISTRY } from '../../../data/iconRegistry'
 import {
@@ -11,6 +12,7 @@ import {
   computeProgressPercent,
 } from '../../../utils/habitFormatting'
 import styles from './Tracker.module.css'
+import { EventsSection } from './EventsSection'
 import { getTodayString, toDateString } from '../../../utils/dateFormatter'
 
 interface TrackerItem {
@@ -24,6 +26,12 @@ interface SummaryRow {
   goal: Goal
   habit: Habit
   loggedDates: Set<string>
+}
+
+interface EventColumn {
+  habit: Habit
+  countByDate: Map<string, number>
+  total: number
 }
 
 function todayISO(): string {
@@ -95,6 +103,8 @@ export function Tracker() {
   const [actionLoading, setActionLoading] = useState<string | null>(null)
   const [summaryRows, setSummaryRows] = useState<SummaryRow[]>([])
   const [summaryLoading, setSummaryLoading] = useState(false)
+  const [eventColumns, setEventColumns] = useState<EventColumn[]>([])
+  const [summaryError, setSummaryError] = useState<string | null>(null)
 
   useEffect(() => {
     loadData()
@@ -137,6 +147,7 @@ export function Tracker() {
 
   async function loadSummaryData() {
     setSummaryLoading(true)
+    setSummaryError(null)
     try {
       const [habits, allGoals] = await Promise.all([getHabits(), getAllGoals()])
       const from = `${summaryMonth}-01`
@@ -157,6 +168,26 @@ export function Tracker() {
         }),
       )
       setSummaryRows(rows.filter((x): x is SummaryRow => x !== null))
+
+      const monthEvents = await getEventsInRange(from, to)
+      const columns = habits
+        .filter((h) => h.trackingMode === 'event')
+        .map((habit) => {
+          const countByDate = new Map<string, number>()
+          let total = 0
+          for (const ev of monthEvents) {
+            if (ev.habitId !== habit.id) continue
+            countByDate.set(ev.eventDate, (countByDate.get(ev.eventDate) ?? 0) + 1)
+            total += 1
+          }
+          return { habit, countByDate, total }
+        })
+        // Archived habits only get a column in months where they have entries
+        .filter(({ habit, total }) => !habit.archivedAt || total > 0)
+      setEventColumns(columns)
+    } catch (err) {
+      setSummaryError('Failed to load summary')
+      console.error(err)
     } finally {
       setSummaryLoading(false)
     }
@@ -259,10 +290,6 @@ export function Tracker() {
 
       {loading && <p className={styles.stateMsg}>Loading...</p>}
       {error && <p className={`${styles.stateMsg} ${styles.stateMsgError}`}>{error}</p>}
-      {!loading && !error && view === 'log' && items.length === 0 && (
-        <p className={styles.stateMsg}>No active goals for this date.</p>
-      )}
-
       {!loading && !error && view === 'log' && items.map(({ goal, habit, todayEntry, periodEntries }) => {
         const pct = computeProgressPercent(periodEntries, goal, selectedDate, habit.incrementAmount ?? undefined, habit.trackingMode)
         const IconComp = ICON_REGISTRY[goal.iconKey]
@@ -344,19 +371,38 @@ export function Tracker() {
         )
       })}
 
+      {/* Stays mounted while goals reload, so a half-typed note isn't lost */}
+      {view === 'log' && (
+        <EventsSection
+          key={selectedDate}
+          date={selectedDate}
+          noGoals={!loading && !error && items.length === 0}
+        />
+      )}
+
       {!loading && !error && view === 'summary' && (
         <div className={styles.summaryGrid}>
           {summaryLoading ? (
             <p className={styles.stateMsg}>Loading...</p>
-          ) : summaryRows.length === 0 ? (
-            <p className={styles.stateMsg}>No goals for this month.</p>
+          ) : summaryError ? (
+            <p className={`${styles.stateMsg} ${styles.stateMsgError}`}>{summaryError}</p>
+          ) : summaryRows.length === 0 && eventColumns.length === 0 ? (
+            <p className={styles.stateMsg}>No goals or events for this month.</p>
           ) : (
             <div
               className={styles.habitGrid}
-              style={{ gridTemplateColumns: `auto repeat(${summaryRows.length}, 44px)` }}
+              style={{
+                // repeat(0, ...) is invalid CSS, so empty groups are left out
+                gridTemplateColumns: [
+                  'auto',
+                  summaryRows.length > 0 ? `repeat(${summaryRows.length}, 44px)` : '',
+                  summaryRows.length > 0 && eventColumns.length > 0 ? '12px' : '',
+                  eventColumns.length > 0 ? `repeat(${eventColumns.length}, 44px)` : '',
+                ].filter(Boolean).join(' '),
+              }}
             >
               {/* Header row: empty corner + one habit label per column */}
-              <div />
+              <div className={styles.gridCorner} />
               {summaryRows.map(({ goal, habit }) => {
                 return (
                   <div key={goal.id} className={styles.gridHabitLabel}>
@@ -364,6 +410,12 @@ export function Tracker() {
                   </div>
                 )
               })}
+              {summaryRows.length > 0 && eventColumns.length > 0 && <div />}
+              {eventColumns.map(({ habit }) => (
+                <div key={habit.id} className={styles.gridHabitLabel}>
+                  <span>{habit.name}</span>
+                </div>
+              ))}
 
               {/* One row per day */}
               {Array.from({ length: summDays }, (_, i) => {
@@ -398,9 +450,40 @@ export function Tracker() {
                         />
                       )
                     })}
+                    {summaryRows.length > 0 && eventColumns.length > 0 && <div />}
+                    {eventColumns.map(({ habit, countByDate }) => {
+                      const count = countByDate.get(dateStr) ?? 0
+                      return (
+                        <div
+                          key={habit.id}
+                          className={[
+                            styles.gridCell,
+                            count > 0 ? styles.gridCellEvent : '',
+                            isCurrentDay ? styles.gridCellToday : '',
+                            isFuture ? styles.gridCellFuture : '',
+                          ].filter(Boolean).join(' ')}
+                          title={count > 0 ? `${habit.name}: ${count}` : undefined}
+                          onClick={isFuture ? undefined : () => { setSelectedDate(dateStr); setView('log') }}
+                        >
+                          {count > 0 ? count : null}
+                        </div>
+                      )
+                    })}
                   </React.Fragment>
                 )
               })}
+
+              {/* Month totals, event columns only */}
+              {eventColumns.length > 0 && (
+                <>
+                  <div className={styles.gridTotalLabel}>Total</div>
+                  {summaryRows.map(({ goal }) => <div key={goal.id} />)}
+                  {summaryRows.length > 0 && <div />}
+                  {eventColumns.map(({ habit, total }) => (
+                    <div key={habit.id} className={styles.gridTotal}>{total}</div>
+                  ))}
+                </>
+              )}
             </div>
           )}
         </div>

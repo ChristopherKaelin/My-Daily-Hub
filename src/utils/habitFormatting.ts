@@ -35,6 +35,8 @@ export function formatHabitSummary(habit: Habit): string {
       return 'Frequency — counts occurrences'
     case 'cumulative':
       return `Cumulative — tracked in ${formatIncrementDetail(habit)} increments`
+    case 'event':
+      return 'Event: records when it happens'
   }
 }
 
@@ -77,7 +79,7 @@ export function computeProgressPercent(
   goal: Goal,
   forDate: string,
   incrementAmount?: number,
-  trackingMode?: 'boolean' | 'frequency' | 'cumulative',
+  trackingMode?: Habit['trackingMode'],
 ): number {
   if (goal.period === 'day' && trackingMode !== 'cumulative') {
     return periodEntries.some((e) => e.entryDate === forDate && e.count > 0) ? 100 : 0
