@@ -14,6 +14,7 @@ import { Goals } from './components/tools/Goals/Goals'
 import { Tracker } from './components/tools/Tracker/Tracker'
 import { FavoriteLinks } from './components/tools/FavoriteLinks/FavoriteLinks'
 import { FavoriteQuotes } from './components/tools/FavoriteQuotes/FavoriteQuotes'
+import { Journal } from './components/tools/Journal/Journal'
 import Dashboard from './components/tools/Dashboard/Dashboard'
 
 type AppMode = 'loading' | 'authed' | 'demo'
@@ -67,6 +68,7 @@ function App() {
       case 'tracker': return <Tracker />
       case 'links': return <FavoriteLinks />
       case 'quotes': return <FavoriteQuotes />
+      case 'journal': return <Journal />
       case 'home': return <Dashboard onNavigate={setActiveTool} />
       default: return <p>Coming soon...</p>
     }

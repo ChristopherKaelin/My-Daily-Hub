@@ -89,6 +89,20 @@ export interface FavoriteQuote {
   updatedAt: string
 }
 
+// Journal Entries (plain text)
+export interface JournalEntry {
+  id: string
+  userId: string
+  entryDate: string
+  title: string | null
+  content: string
+  createdAt: string
+  updatedAt: string
+}
+
+export const JOURNAL_TITLE_MAX_LENGTH = 100
+export const JOURNAL_CONTENT_MAX_LENGTH = 2000
+
 // Demo mode storage keys
 export const DEMO_STORAGE_KEYS = {
   USER_SETTINGS: 'mdh_demo_user_settings',

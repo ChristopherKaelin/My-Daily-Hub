@@ -1,0 +1,21 @@
+.label {
+  margin: 0 0 0.25rem 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.dateList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 3.5rem;
+}
+
+.dateItem {
+  padding: 0.35rem 0;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-primary);
+}
