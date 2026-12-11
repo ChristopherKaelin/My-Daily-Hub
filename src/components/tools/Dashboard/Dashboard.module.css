@@ -12,9 +12,21 @@
   min-width: 0;
 }
 
-/* Mobile: single column, tasks and goals first, then the right column in its desktop order */
+/* Mobile: single column. The columns are flattened so cards from both can be interleaved by order. */
 @media (max-width: 675px) {
   .dashboard {
     grid-template-columns: 1fr;
   }
+
+  .dashboardColumn {
+    display: contents;
+  }
+
+  .verse   { order: 1; }
+  .tasks   { order: 2; }
+  .goals   { order: 3; }
+  .journal { order: 4; }
+  .quote   { order: 5; }
+  .weather { order: 6; }
+  .links   { order: 7; }
 }

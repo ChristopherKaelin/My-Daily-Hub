@@ -1,0 +1,306 @@
+.journalPage {
+  padding: var(--spacing-lg);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Header */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-base);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pageHeader h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Error / State */
+.errorMsg {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: var(--spacing-base);
+  font-size: var(--font-size-sm);
+}
+
+.stateMsg {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-secondary);
+}
+
+/* Month navigation */
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: var(--spacing-base);
+  flex-wrap: wrap;
+}
+
+.monthBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.6rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.monthBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.monthLabel {
+  min-width: 10rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.thisMonthBtn {
+  background: none;
+  border: none;
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Entry list */
+.entryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.entryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.entryItem:hover {
+  border-color: var(--color-link);
+}
+
+.itemHeading {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.itemPreview {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Single entry view */
+.entryView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
+}
+
+.backBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.entryCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.entryCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: var(--spacing-base);
+}
+
+.entryHeading {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+
+.entryActions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.entryContent {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--color-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Add / Edit Form */
+.entryForm {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.formTitle {
+  margin: 0 0 var(--spacing-base) 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.formError {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: var(--spacing-base);
+  font-size: var(--font-size-sm);
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: var(--spacing-base);
+}
+
+.formField label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.formField input,
+.formField textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formField input[type='date'] {
+  align-self: flex-start;
+}
+
+.formField textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.formField input:focus,
+.formField textarea:focus {
+  border-color: var(--color-link);
+}
+
+.charCount {
+  align-self: flex-end;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.formActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 675px) {
+  .journalPage {
+    padding: var(--spacing-base);
+  }
+
+  .pageHeader h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .entryCard {
+    padding: var(--spacing-base);
+  }
+
+  .entryCardHeader {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .entryActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 360px) {
+  .entryItem {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .monthLabel {
+    min-width: 8rem;
+  }
+}
